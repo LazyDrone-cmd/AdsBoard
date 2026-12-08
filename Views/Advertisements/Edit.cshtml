@@ -1,0 +1,15 @@
+@model Advertisement
+@{ ViewData["Title"] = "Редагувати оголошення"; }
+<h1>Редагувати оголошення</h1>
+@if (!string.IsNullOrEmpty(Model.ImageUrl))
+{
+    <p>Поточне фото:</p><img src="@Model.ImageUrl" class="img-thumbnail mb-3" style="max-width:250px" alt="Поточне фото" />
+}
+<form asp-action="Edit" method="post" enctype="multipart/form-data">
+    <div asp-validation-summary="All" class="text-danger"></div>
+    <input type="hidden" asp-for="Id" />
+    <partial name="_Form" model="Model" />
+    <button type="submit" class="btn btn-primary">Зберегти зміни</button>
+    <a asp-action="Index" class="btn btn-secondary">Скасувати</a>
+</form>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

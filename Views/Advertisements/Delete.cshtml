@@ -1,0 +1,14 @@
+@model Advertisement
+@{ ViewData["Title"] = "Видалити оголошення"; }
+<h1>Видалити оголошення?</h1>
+<p>Ви дійсно хочете видалити <strong>@Model.Title</strong>?</p>
+@if (!string.IsNullOrEmpty(Model.ImageUrl))
+{
+    <img src="@Model.ImageUrl" class="img-thumbnail mb-3" style="max-width:250px" alt="@Model.Title" />
+}
+<p>Категорія: @Model.Category?.Name</p>
+<form asp-action="Delete" method="post">
+    <input type="hidden" asp-for="Id" />
+    <button type="submit" class="btn btn-danger">Так, видалити</button>
+    <a asp-action="Index" class="btn btn-secondary">Скасувати</a>
+</form>

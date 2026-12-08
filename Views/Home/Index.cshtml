@@ -1,0 +1,14 @@
+@{
+    ViewData["Title"] = "Головна";
+}
+<div class="p-5 mb-4 bg-light rounded-3">
+    <div class="container-fluid py-3">
+        <h1 class="display-5 fw-bold">Дошка оголошень AdsBoard</h1>
+        <p class="col-md-8 fs-5">Публікуйте оголошення, знаходьте потрібні товари та послуги у своєму місті.</p>
+        <a class="btn btn-primary btn-lg" asp-controller="Advertisements" asp-action="Index">Переглянути оголошення</a>
+        @if (User.Identity?.IsAuthenticated == true)
+        {
+            <a class="btn btn-outline-primary btn-lg" asp-controller="Advertisements" asp-action="Create">Створити оголошення</a>
+        }
+    </div>
+</div>

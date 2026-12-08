@@ -1,0 +1,12 @@
+@model Advertisement
+@{ ViewData["Title"] = "Створити оголошення"; }
+<h1>Створити оголошення</h1>
+<form asp-action="Create" method="post" enctype="multipart/form-data">
+
+    <div asp-validation-summary="All" class="text-danger"></div>
+
+    <partial name="_Form" model="Model" />
+    <button type="submit" class="btn btn-primary">Опублікувати</button>
+    <a asp-action="Index" class="btn btn-secondary">Скасувати</a>
+</form>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

@@ -1,0 +1,10 @@
+@model Category
+@{ ViewData["Title"] = "Редагувати категорію"; }
+<h1>Редагувати категорію</h1>
+<form asp-action="Edit" method="post">
+    <input type="hidden" asp-for="Id" />
+    <partial name="_Form" model="Model" />
+    <button type="submit" class="btn btn-primary">Зберегти</button>
+    <a asp-action="Index" class="btn btn-secondary">Назад</a>
+</form>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

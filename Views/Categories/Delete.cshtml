@@ -1,0 +1,10 @@
+@model Category
+@{ ViewData["Title"] = "Видалити категорію"; }
+<h1>Видалити категорію?</h1>
+<div asp-validation-summary="All" class="text-danger"></div>
+<p>Ви дійсно хочете видалити категорію <strong>@Model.Name</strong>?</p>
+<form asp-action="Delete" method="post">
+    <input type="hidden" asp-for="Id" />
+    <button type="submit" class="btn btn-danger">Видалити</button>
+    <a asp-action="Index" class="btn btn-secondary">Скасувати</a>
+</form>

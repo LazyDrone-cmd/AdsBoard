@@ -1,0 +1,22 @@
+@model Advertisement
+@{ ViewData["Title"] = "Деталі оголошення"; }
+<h1>@Model.Title</h1>
+@if (!string.IsNullOrEmpty(Model.ImageUrl))
+{
+    <img src="@Model.ImageUrl" class="img-fluid rounded mb-3" style="max-height:420px" alt="@Model.Title" />
+}
+<dl class="row">
+    <dt class="col-sm-3">Опис</dt><dd class="col-sm-9">@Model.Description</dd>
+    <dt class="col-sm-3">Ціна</dt><dd class="col-sm-9">@Model.Price.ToString("N2") грн</dd>
+    <dt class="col-sm-3">Місто</dt><dd class="col-sm-9">@Model.City</dd>
+    <dt class="col-sm-3">Телефон</dt><dd class="col-sm-9">@(Model.Phone ?? "Не вказано")</dd>
+    <dt class="col-sm-3">Категорія</dt><dd class="col-sm-9">@Model.Category?.Name</dd>
+    <dt class="col-sm-3">Автор</dt><dd class="col-sm-9">@Model.User?.Email</dd>
+    <dt class="col-sm-3">Дата створення</dt><dd class="col-sm-9">@Model.CreatedAt.ToLocalTime().ToString("dd.MM.yyyy HH:mm")</dd>
+</dl>
+@if (User.Identity?.IsAuthenticated == true && Model.UserId == User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value)
+{
+    <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary">Редагувати</a>
+    <a asp-action="Delete" asp-route-id="@Model.Id" class="btn btn-danger">Видалити</a>
+}
+<a asp-action="Index" class="btn btn-secondary">До оголошень</a>

@@ -1,0 +1,12 @@
+@model Category
+@{ ViewData["Title"] = "Деталі категорії"; }
+<h1>Категорія</h1>
+<dl class="row"><dt class="col-sm-2">Назва</dt><dd class="col-sm-10">@Model.Name</dd></dl>
+<h4>Оголошення в категорії</h4>
+@if (Model.Advertisements.Any())
+{
+    <ul>@foreach (var ad in Model.Advertisements) { <li><a asp-controller="Advertisements" asp-action="Details" asp-route-id="@ad.Id">@ad.Title</a></li> }</ul>
+}
+else { <p>Оголошень поки немає.</p> }
+<a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary">Редагувати</a>
+<a asp-action="Index" class="btn btn-secondary">Назад</a>
